@@ -1,0 +1,27 @@
+# Configuración por defecto para setup_printer.sh
+# Copia este archivo a printer.conf y ajusta los valores a tu entorno.
+
+PRINTER_IP="192.168.1.242"
+PRINTER_NAME="Xerox_DocuColor_242_252_260_PS"
+
+# Protocolo de red: socket (puerto 9100), lpd (puerto 515, cola /print) o ipp (puerto 631)
+PROTOCOL="socket"
+PORT="9100"
+LPD_QUEUE="print"
+
+# Idioma del PPD incluido en ppd/: es | en (o ruta personalizada en PPD_PATH)
+PPD_LANG="es"
+PPD_PATH=""
+
+# Opciones de impresión por defecto en CUPS
+INPUT_SLOT="Tray5"       # AutoSelect, Tray1..Tray7, MultiPurposeTray
+PAGE_SIZE="Tabloid"      # Tabloid (11x17), Letter, A4, A3, SRA3, 13x19, etc.
+MEDIA_TYPE="Any"         # Any, Plain, Heavy, Coated, etc.
+
+# Opciones de filtro en Linux (cups-filters) para evitar archivos PS gigantes / ioerror
+PDFTOPS_RENDERER="gs"    # gs | pdftops | "" (vacío para no modificar)
+PDFTOPS_MAX_RES="300"    # DPI máximo para imágenes incrustadas (ej. 300)
+FIT_TO_PAGE="false"      # true | false
+
+# Establecer como impresora predeterminada del sistema (true | false)
+SET_DEFAULT="false"
